@@ -1381,3 +1381,6 @@ body.wg-lp-team .wg-lp-intro h2 { white-space: normal; }
 #top .wg-contact-form .wg-field select,
 #top .wg-contact-form .wg-field textarea { margin-bottom: 0 !important; }
 #top .wg-contact-form .wg-field-hint { margin-top: 4px; }
+
+/* Fakten-Kreise (Google, Outdoorflaeche, Gaestezahl, Naturromantik): Scroll-Versatz des Themes aus, damit alle auf einer Hoehe stehen */
+#top .wg-fact-panel .av-parallax-object { transform: none !important; }
