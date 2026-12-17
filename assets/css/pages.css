@@ -1399,3 +1399,6 @@ body.wg-lp-team .wg-lp-intro h2 { white-space: normal; }
   #top .wg-lp li.wg-lp-schritt { grid-template-columns: 1fr; gap: 14px; margin-bottom: 34px; }
   .wg-lp-schritt img { height: 220px; }
 }
+
+/* Formularbereich beginnt unter den schwebenden Abschnitten, sonst landet #kontaktformular zu weit oben */
+.footer-page-content { clear: both; }

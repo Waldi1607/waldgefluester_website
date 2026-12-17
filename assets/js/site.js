@@ -404,3 +404,42 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+/* Links auf #kontaktformular: punktgenau zum Formular scrollen und nachkorrigieren, falls sich
+   darueber noch etwas verschiebt (z.B. wechselnde Reiter bei den Caterern auf dem Smartphone). */
+(function () {
+  'use strict';
+  var target = document.getElementById('kontaktformular');
+  if (!target) return;
+  var narrow = window.matchMedia('(max-width: 989px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sub = document.querySelector('.av-submenu-container.av-sticky-submenu');
+  var timer = null;
+  function goal() {
+    var offset = (narrow.matches ? 72 : 88) + (sub ? sub.offsetHeight : 0);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.round(Math.min(Math.max(target.getBoundingClientRect().top + window.scrollY - offset, 0), max));
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function go() { window.scrollTo({ top: goal(), behavior: reduced.matches ? 'auto' : 'smooth' }); }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    window.addEventListener(type, stop, { passive: true });
+  });
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var link = event.target.closest ? event.target.closest('a[href="#kontaktformular"]') : null;
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (window.history && history.replaceState) history.replaceState(null, '', '#kontaktformular');
+    stop();
+    go();
+    var last = -1, ticks = 0;
+    timer = setInterval(function () {
+      var y = Math.round(window.scrollY);
+      if (y === last && Math.abs(goal() - y) > 4) go();
+      last = y;
+      if (++ticks >= 25) stop();
+    }, 200);
+  }, true);
+})();
