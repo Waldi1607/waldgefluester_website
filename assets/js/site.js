@@ -421,10 +421,24 @@
     return Math.round(Math.min(Math.max(target.getBoundingClientRect().top + window.scrollY - offset, 0), max));
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function go() { window.scrollTo({ top: goal(), behavior: reduced.matches ? 'auto' : 'smooth' }); }
+  function go(instant) { window.scrollTo({ top: goal(), behavior: instant || reduced.matches ? 'instant' : 'smooth' }); }
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
     window.addEventListener(type, stop, { passive: true });
   });
+  function start() {
+    stop();
+    go();
+    var last = -1, ticks = 0, arrived = false;
+    timer = setInterval(function () {
+      var y = Math.round(window.scrollY);
+      var off = Math.abs(goal() - y) > 4;
+      if (!off) arrived = true;
+      else if (arrived) go(true);
+      else if (y === last) go();
+      last = y;
+      if (++ticks >= 100) stop();
+    }, 200);
+  }
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
     var link = event.target.closest ? event.target.closest('a[href="#kontaktformular"]') : null;
@@ -432,14 +446,11 @@
     event.preventDefault();
     event.stopPropagation();
     if (window.history && history.replaceState) history.replaceState(null, '', '#kontaktformular');
-    stop();
-    go();
-    var last = -1, ticks = 0;
-    timer = setInterval(function () {
-      var y = Math.round(window.scrollY);
-      if (y === last && Math.abs(goal() - y) > 4) go();
-      last = y;
-      if (++ticks >= 25) stop();
-    }, 200);
+    start();
   }, true);
+  /* Aufruf der Seite direkt mit #kontaktformular, z.B. ueber /freie-hochzeitstermine/ */
+  if (window.location.hash === "#kontaktformular") {
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
+  }
 })();

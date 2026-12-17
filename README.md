@@ -16,7 +16,7 @@ Struktur:
 - `src/_includes/layout.njk` — Dokument-Gerüst (Head, Consent, Meta)
 - `src/_includes/partials/` — **geteilte Rahmen-Komponenten**: `header.njk` (Logo + Navigation, einmal für alle Seiten), `kontakt.njk` (Formular), `footer.njk` (Footer, Cookie-Banner, Scripts)
 - `src/_includes/components.njk` — **geteilte Inhalts-Bausteine** als Nunjucks-Makros: `hero` (Vollbild-Einstieg mit H1 + Kontakt-Button), `intro` (Einleitungsabsatz), `zigzag` (Bild/Text-Reihe mit Pfeil), `sectionQuote` (Sektion mit Zitat-Überschrift), `iconList` („Warum Waldgeflüster“-Liste), `planTimeline` (Ablauf-Schritte), `ctaButton`, `contactBridge` („Euer nächster Schritt“ vor dem Formular)
-- `src/_includes/bodies/<seite>.njk` — Seiteninhalte; rufen die Makros mit den seitenspezifischen (SEO-)Texten auf. `wedding-core.njk` ist der gemeinsame Kern von `/heiraten-schwaebische-alb/` und `/freie-hochzeitstermine/` (Unterschiede — eigene H1, Terminliste — steuert die Front Matter in `src/pages/`)
+- `src/_includes/bodies/<seite>.njk` — Seiteninhalte; rufen die Makros mit den seitenspezifischen (SEO-)Texten auf. `wedding-core.njk` ist der Inhalt von `/heiraten-schwaebische-alb/`
 - `src/snippets/<seite>-{seo,head,foot,post}.html` — restliche seitenspezifische Roh-Blöcke (Meta, Per-Page-CSS, Skripte)
 - `src/pages/<seite>.njk` — Seiten-Definitionen (Frontmatter: Titel-Slot, Nav-Active, Logo-Variante, Pfad-Präfix, Theme)
 - `tools/componentize.py` — dokumentiert, wie die Makros/Bodies einmalig aus dem Enfold-Export extrahiert wurden (nicht erneut ausführbar, die Quell-Snippets sind entfernt)
@@ -48,7 +48,7 @@ Deutsch liegt unter `/`, Englisch unter `/en/…` (gleiche Pfade). Umsetzung:
 
 ## Seiten
 
-`/` · `/heiraten-schwaebische-alb/` · `/feiern/` · `/trauerfeier/` · `/winter/` · `/eigene-events/` · `/location-schwaebische-alb/` · `/bilder/` · `/faq/` · `/rechtliches/` · `/freie-hochzeitstermine/` · `/panotour/` (virtuelle 3D-Tour)
+`/` · `/heiraten-schwaebische-alb/` · `/feiern/` · `/trauerfeier/` · `/winter/` · `/eigene-events/` · `/location-schwaebische-alb/` · `/bilder/` · `/faq/` · `/rechtliches/` · `/freie-hochzeitstermine/` (nur Weiterleitung zum Formular der Heiraten-Seite) · `/panotour/` (virtuelle 3D-Tour)
 
 Die drei neuen Seiten (Feiern, Trauercafé, Events — passend zu den Flyer-QR-Codes) sind Klone des Enfold-Markups; ihre Bild- und Farb-Anpassungen liegen zentral in `assets/css/pages.css`.
 

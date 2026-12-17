@@ -7,7 +7,7 @@ const CACHE = "wg-static-v54";
 const PRECACHE = [
   "assets/css/bundle.css",
   "assets/css/pages.css?v=77",
-  "assets/js/site.js?v=17",
+  "assets/js/site.js?v=18",
   "assets/js/events.js?v=6",
   "wp-includes/js/jquery/jquery.min.js",
   "wp-content/themes/enfold/js/avia-js.min.js",
