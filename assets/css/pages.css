@@ -1417,3 +1417,6 @@ body.wg-lp-team .wg-lp-intro h2 { white-space: normal; }
   #top .wg-lp .wg-lp-tabelle td { padding-bottom: 12px; }
   .wg-lp-stile { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* Google-Sterne im Zahlenkreis (Wert pflegt tools/google-bewertungen.pl) wie die uebrigen Zahlen */
+#top .avia-animated-number .avia-no-number.wg-google-sterne { font-size: inherit; font-weight: inherit; opacity: 1; color: inherit; }
