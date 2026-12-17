@@ -1402,3 +1402,18 @@ body.wg-lp-team .wg-lp-intro h2 { white-space: normal; }
 
 /* Formularbereich beginnt unter den schwebenden Abschnitten, sonst landet #kontaktformular zu weit oben */
 .footer-page-content { clear: both; }
+
+/* Hochzeitsseiten: Faktentabelle und Stil-Abschnitt */
+#top .wg-lp table.wg-lp-tabelle { width: 100%; border-collapse: collapse; margin: 0; background: #fff; table-layout: auto; }
+#top .wg-lp .wg-lp-tabelle th, #top .wg-lp .wg-lp-tabelle td { padding: 13px 16px; border: 0; border-bottom: 1px solid #e5e2db; text-align: left; vertical-align: top; font-size: 1em; line-height: 1.6; background: transparent; text-transform: none; letter-spacing: 0; }
+#top .wg-lp .wg-lp-tabelle th { width: 210px; color: #3f5340; font-weight: 600; }
+#top .wg-lp .wg-lp-tabelle td { color: #45453f; }
+.wg-lp-stile { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+#top .wg-lp-stile h3 { color: #3f5340; font-weight: 400; font-size: 1.25em; margin: 0 0 8px; }
+.wg-lp-stile p { margin: 0; line-height: 1.65; }
+@media (max-width: 767px) {
+  #top .wg-lp .wg-lp-tabelle th, #top .wg-lp .wg-lp-tabelle td { display: block; width: auto; padding: 0 12px; }
+  #top .wg-lp .wg-lp-tabelle th { border: 0; padding-top: 12px; }
+  #top .wg-lp .wg-lp-tabelle td { padding-bottom: 12px; }
+  .wg-lp-stile { grid-template-columns: 1fr; gap: 24px; }
+}
